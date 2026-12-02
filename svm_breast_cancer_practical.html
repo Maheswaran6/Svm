@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVM - Breast Cancer Classification | Practical Record</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--blue:#2457c5;--pale:#eef4ff;--line:#e2e8f0;--bg:#f5f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#173b8f,#3977df);color:#fff;padding:38px 20px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:5px 13px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+header h1{font-size:clamp(25px,5vw,38px);margin:14px 0 6px}
+header p{margin:0;color:#e4edff}
+main{max-width:920px;margin:28px auto;padding:0 16px 40px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0;box-shadow:0 5px 18px #14213d08}
+h2{font-size:20px;margin:0 0 13px;color:#1e4295;border-bottom:2px solid var(--pale);padding-bottom:9px}
+ol{padding-left:23px;margin:0}
+li{padding:3px 0}
+pre{background:#101827;color:#e6edf7;border-radius:10px;padding:18px;overflow-x:auto;font:13.5px/1.6 Consolas,Monaco,monospace;white-space:pre}
+.output{background:#f8fafc;color:#172033;border:1px solid var(--line)}
+.note{color:var(--muted);font-size:13px}
+.result{background:#edfdf4;border-left:4px solid #16a34a;padding:14px 16px;border-radius:7px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f1f5f9}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){section{padding:18px 15px}pre{font-size:12px;padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">AIML Practical Record</span>
+  <h1>Support Vector Machine (SVM)</h1>
+  <p>Breast Cancer Classification using a Linear Kernel</p>
+</header>
+<main>
+<section>
+  <h2>Aim</h2>
+  <p>To build and evaluate a Support Vector Machine (SVM) model using the Breast Cancer dataset.</p>
+</section>
+<section>
+  <h2>Algorithm</h2>
+  <ol>
+    <li>Load the dataset.</li>
+    <li>Prepare the input (X) and output (y).</li>
+    <li>Split the dataset into training and testing sets.</li>
+    <li>Create and train the SVM model using a linear kernel.</li>
+    <li>Predict the test data.</li>
+    <li>Evaluate the model using accuracy, classification report and confusion matrix.</li>
+  </ol>
+</section>
+<section>
+  <h2>Python Program</h2>
+  <pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+# Load dataset
+df = pd.read_csv("cancer.csv")
+
+# Prepare data
+X = df.iloc[:, 2:-1]
+y = df['diagnosis']
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create and train SVM model
+model = SVC(kernel='linear')
+model.fit(X_train, y_train)
+
+# Prediction and evaluation
+y_pred = model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("\\nClassification Report:\\n", classification_report(y_test, y_pred))
+print("Confusion Matrix:\\n", confusion_matrix(y_test, y_pred))</code></pre>
+  <p class="note">Note: Keep <strong>cancer.csv</strong> in the same folder as the Python program before running it.</p>
+</section>
+<section>
+  <h2>Sample Output</h2>
+  <pre class="output">Accuracy: 0.956140350877193
+
+Classification Report:
+
+              precision  recall  f1-score  support
+
+B                0.95     0.99     0.97       71
+M                0.97     0.91     0.94       43
+
+accuracy                            0.96      114
+macro avg        0.96     0.95     0.95      114
+weighted avg     0.96     0.96     0.96      114
+
+Confusion Matrix:
+
+[[70  1]
+ [ 4 39]]</pre>
+  <p class="note">This is sample output. Actual results may vary depending on the dataset and preprocessing. The confusion matrix above matches the stated accuracy.</p>
+</section>
+<section>
+  <h2>Result</h2>
+  <div class="result">Thus, the SVM model was successfully implemented using a Linear Kernel to classify breast cancer data and evaluated using accuracy, classification report and confusion matrix.</div>
+</section>
+</main>
+<footer>End of Practical Record</footer>
+</body>
+</html>
