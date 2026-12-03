@@ -1,1 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT & Embedded Systems Lab Manual</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#172033;font:16px/1.65 Arial,sans-serif}
+header{background:linear-gradient(130deg,#14366f,#3474d8);color:white;padding:28px 15px;text-align:center}
+header h1{margin:0;font-size:clamp(23px,4vw,34px)}
+header p{margin:6px 0;color:#e2ecff}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:bold;background:white;color:#173b76}
+main{max-width:950px;margin:24px auto;padding:0 14px 40px}
+.question{background:white;border:1px solid #dce4ef;border-radius:14px;margin:18px 0;padding:22px;box-shadow:0 5px 20px #14213d0a}
+.qhead{display:flex;gap:12px;align-items:center}
+.num{background:#e8f0ff;color:#17459a;padding:6px 12px;border-radius:9px;font-weight:bold}
+h2{font-size:21px;color:#163b76;margin:0}
+h3{font-size:17px;color:#234b91;border-bottom:2px solid #edf2fb;padding-bottom:5px;margin:18px 0 7px}
+ul,ol{padding-left:23px;margin:5px 0}
+li{padding:2px 0}
+pre{background:#101827;color:#e7edf7;padding:16px;border-radius:9px;overflow-x:auto;font:13px/1.55 Consolas,monospace;white-space:pre}
+.diagram{display:block;width:100%;max-width:650px;height:auto;margin:12px auto;border:1px solid #dce4ef;border-radius:8px}
+.result{background:#effaf3;border-left:4px solid #20a35a;padding:12px 14px;border-radius:7px}
+@media(max-width:600px){
+.question{padding:15px}
+h2{font-size:18px}
+pre{font-size:12px;padding:12px}
+}
+</style>
+</head>
+<body>
 
+<header>
+<h1>IoT & Embedded Systems Lab Manual</h1>
+<p>Raspberry Pi Pico – Practical Questions 1 & 2</p>
+<div class="actions">
+<button onclick="downloadPage()">Download index.html</button>
+<button onclick="copyPractical()">Copy practical content</button>
+</div>
+</header>
+
+<main id="practicals">
+
+<section class="question">
+<div class="qhead">
+<span class="num">1</span>
+<h2>Interfacing DC Motor Control using PWM with Raspberry Pi</h2>
+</div>
+
+<h3>Aim</h3>
+<p>To control the speed of a DC motor using Pulse Width Modulation (PWM) through the GPIO pins of the Raspberry Pi Pico.</p>
+
+<h3>Software Tools Required</h3>
+<ul><li>Thonny Python IDE</li></ul>
+
+<h3>Hardware Required</h3>
+<ul>
+<li>Raspberry Pi Pico kit</li>
+<li>DC Motor</li>
+<li>L293D Motor Driver Module/IC</li>
+<li>Breadboard</li>
+<li>Jumper Wires</li>
+<li>USB Cable</li>
+<li>Computer/Laptop</li>
+</ul>
+
+<h3>Circuit Diagram</h3>
+<p>Upload your L293D circuit diagram image as <b>dc_motor_l293d_diagram.jpg</b> in the same GitHub repository.</p>
+<img class="diagram" src="dc_motor_l293d_diagram.jpg" alt="L293D motor driver circuit diagram">
+
+<h3>Procedure</h3>
+<ol>
+<li>Connect the L293D motor driver IC on the breadboard.</li>
+<li>Connect GP16 of the Raspberry Pi Pico to the Enable pin (ENA) of the L293D for PWM speed control.</li>
+<li>Connect GP15 and GP14 of the Pico to the IN1 and IN2 pins of the L293D, respectively, to control the motor direction.</li>
+<li>Connect the output pins of the L293D (OUT1 and OUT2) to the terminals of the DC motor.</li>
+<li>Connect the 5V supply to the motor supply pin (Vcc2) of the L293D and 3.3V/5V to the logic supply pin (Vcc1).</li>
+<li>Connect all the GND terminals of the Raspberry Pi Pico, L293D, and external power supply together.</li>
+<li>Connect the Raspberry Pi Pico to the computer using a USB cable.</li>
+<li>Open Thonny Python IDE and select MicroPython (Raspberry Pi Pico) as the interpreter.</li>
+<li>Enter and save the given MicroPython program in the Pico.</li>
+<li>Execute the program.</li>
+<li>Observe the motor rotating in forward and reverse directions with different speeds controlled by PWM.</li>
+</ol>
+
+<h3>Program</h3>
+<pre><code>from machine import Pin, PWM
+from time import sleep
+
+# PWM Enable pin
+ENA = PWM(Pin(16))
+ENA.freq(1000)
+
+# Direction pins
+IN1 = Pin(15, Pin.OUT)
+IN2 = Pin(14, Pin.OUT)
+
+def motor_forward(speed):
+    IN1.value(1)
+    IN2.value(0)
+    ENA.duty_u16(speed)
+
+def motor_reverse(speed):
+    IN1.value(0)
+    IN2.value(1)
+    ENA.duty_u16(speed)
+
+def motor_stop():
+    ENA.duty_u16(0)
+    IN1.value(0)
+    IN2.value(0)
+
+while True:
+    # 50% speed
+    motor_forward(32768)
+    sleep(5)
+    motor_stop()
+    sleep(2)
+
+    # 80% speed
+    motor_reverse(52000)
+    sleep(5)
+    motor_stop()
+    sleep(2)</code></pre>
+
+<h3>Result</h3>
+<div class="result">
+Thus, the DC motor was successfully interfaced with the Raspberry Pi Pico and its speed was controlled using PWM by varying the duty cycle.
+</div>
+</section>
+
+<section class="question">
+<div class="qhead">
+<span class="num">2</span>
+<h2>Interfacing of Digital Sensors with Raspberry Pi</h2>
+</div>
+
+<h3>Aim</h3>
+<p>To interface a digital sensor with the Raspberry Pi Pico and read the sensor data using MicroPython programming.</p>
+
+<h3>Software Tools Required</h3>
+<ul><li>Thonny Python IDE</li></ul>
+
+<h3>Hardware Required</h3>
+<ul>
+<li>Raspberry Pi Pico kit</li>
+<li>Jumper Wires</li>
+<li>USB Cable</li>
+<li>Computer/Laptop</li>
+</ul>
+
+<h3>Procedure</h3>
+<ol>
+<li>Connect the VCC pin of the IR sensor to the 3.3V pin of the Raspberry Pi Pico.</li>
+<li>Connect the GND pin of the IR sensor to the GND pin of the Raspberry Pi Pico.</li>
+<li>Connect the OUT pin of the IR sensor to GPIO pin GP14 of the Raspberry Pi Pico.</li>
+<li>Connect the Raspberry Pi Pico to the computer using a USB cable.</li>
+<li>Open the Thonny Python IDE.</li>
+<li>Select MicroPython (Raspberry Pi Pico) as the interpreter.</li>
+<li>Type and save the given MicroPython program in the Pico.</li>
+<li>Run the program.</li>
+<li>Place an object in front of the IR sensor to trigger detection.</li>
+<li>Observe the messages displayed in the Thonny Shell:
+<ul>
+<li>"IR sensor detected an object." when an object is present.</li>
+<li>"IR sensor did not detect an object." when no object is present.</li>
+</ul>
+</li>
+</ol>
+
+<h3>Program</h3>
+<p><strong>MicroPython Program for Digital Sensor Interfacing</strong></p>
+
+<pre><code>import machine as gpio
+import utime as TM
+
+# Define the GPIO pin for the IR sensor
+Sensor_In = gpio.Pin(14, gpio.Pin.IN)
+
+# Function to read and print the IR sensor's digital output
+def read_ir_sensor():
+    sensor_output = Sensor_In.value()
+    if sensor_output == 1:
+        print("IR sensor detected an object.")
+    else:
+        print("IR sensor did not detect an object.")
+
+# Main loop
+while True:
+    read_ir_sensor()
+    TM.sleep(1)  # Add a delay between readings</code></pre>
+
+<h3>Result</h3>
+<div class="result">
+Thus, the digital sensor was successfully interfaced with the Raspberry Pi Pico and its status was successfully monitored using a MicroPython program.
+</div>
+</section>
+
+</main>
+
+<script>
+function downloadPage(){
+const blob=new Blob(['<!DOCTYPE html>\n'+document.documentElement.outerHTML],{type:'text/html'});
+const a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='index.html';
+a.click();
+URL.revokeObjectURL(a.href);
+}
+
+async function copyPractical(){
+const t=document.getElementById('practicals').innerText;
+try{
+await navigator.clipboard.writeText(t);
+alert('Copied!');
+}catch(e){
+const x=document.createElement('textarea');
+x.value=t;
+document.body.appendChild(x);
+x.select();
+alert('Text selected. Long press and tap Copy.');
+}
+}
+</script>
+
+</body>
+</html>
